@@ -1,0 +1,90 @@
+<svg width="1200" height="360" viewBox="0 0 1200 360" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1200" y2="360" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#05070D"/>
+      <stop offset="0.5" stop-color="#0A1020"/>
+      <stop offset="1" stop-color="#05070D"/>
+    </linearGradient>
+
+    <linearGradient id="titleGrad" x1="130" y1="40" x2="860" y2="270" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFE27A"/>
+      <stop offset="0.45" stop-color="#FFD24D"/>
+      <stop offset="1" stop-color="#FFB703"/>
+    </linearGradient>
+
+    <linearGradient id="accentGrad" x1="70" y1="50" x2="270" y2="250" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#9FFCFF"/>
+      <stop offset="0.55" stop-color="#47E9FF"/>
+      <stop offset="1" stop-color="#756CFF"/>
+    </linearGradient>
+
+    <filter id="glowGold" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="6" result="blur"/>
+    </filter>
+
+    <filter id="glowBlue" x="-80%" y="-80%" width="260%" height="260%">
+      <feGaussianBlur stdDeviation="10" result="blur"/>
+    </filter>
+  </defs>
+
+  <rect width="1200" height="360" rx="28" fill="url(#bg)"/>
+
+  <!-- stars -->
+  <g opacity="0.75">
+    <circle cx="78" cy="58" r="1.4" fill="#DDFEFF"/>
+    <circle cx="155" cy="94" r="1.2" fill="#DDFEFF"/>
+    <circle cx="312" cy="40" r="1.1" fill="#DDFEFF"/>
+    <circle cx="495" cy="82" r="1.5" fill="#DDFEFF"/>
+    <circle cx="690" cy="48" r="1.3" fill="#DDFEFF"/>
+    <circle cx="865" cy="78" r="1.2" fill="#DDFEFF"/>
+    <circle cx="1020" cy="54" r="1.5" fill="#DDFEFF"/>
+    <circle cx="1105" cy="106" r="1.1" fill="#DDFEFF"/>
+    <circle cx="970" cy="312" r="1.2" fill="#DDFEFF"/>
+    <circle cx="740" cy="286" r="1.1" fill="#DDFEFF"/>
+    <circle cx="505" cy="318" r="1.4" fill="#DDFEFF"/>
+    <circle cx="248" cy="300" r="1.1" fill="#DDFEFF"/>
+  </g>
+
+  <!-- glow behind icon -->
+  <circle cx="170" cy="180" r="86" fill="#47E9FF" opacity="0.14" filter="url(#glowBlue)"/>
+  <circle cx="170" cy="180" r="62" fill="#756CFF" opacity="0.10" filter="url(#glowBlue)"/>
+
+  <!-- icon -->
+  <g transform="translate(58,64)">
+    <!-- outer orbital ring -->
+    <circle cx="112" cy="116" r="76" stroke="url(#accentGrad)" stroke-width="5"/>
+    <ellipse cx="112" cy="116" rx="98" ry="34" stroke="#47E9FF" stroke-opacity="0.45" stroke-width="3"/>
+    <ellipse cx="112" cy="116" rx="34" ry="98" stroke="#756CFF" stroke-opacity="0.35" stroke-width="3"/>
+
+    <!-- central data core -->
+    <circle cx="112" cy="116" r="34" fill="#0E1730" stroke="#9FFCFF" stroke-width="4"/>
+    <path d="M97 104L84 116L97 128" stroke="#E8FCFF" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M127 104L140 116L127 128" stroke="#E8FCFF" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M118 96L106 136" stroke="#47E9FF" stroke-width="4.5" stroke-linecap="round"/>
+
+    <!-- three data nodes -->
+    <circle cx="112" cy="40" r="10" fill="#FFE27A" stroke="#FFF3BF" stroke-width="2"/>
+    <circle cx="187" cy="155" r="10" fill="#FFE27A" stroke="#FFF3BF" stroke-width="2"/>
+    <circle cx="37" cy="155" r="10" fill="#FFE27A" stroke="#FFF3BF" stroke-width="2"/>
+
+    <path d="M112 50V82" stroke="#FFD24D" stroke-width="3" stroke-dasharray="5 6"/>
+    <path d="M45 149L80 129" stroke="#FFD24D" stroke-width="3" stroke-dasharray="5 6"/>
+    <path d="M179 149L144 129" stroke="#FFD24D" stroke-width="3" stroke-dasharray="5 6"/>
+  </g>
+
+  <!-- wordmark -->
+  <g>
+    <text x="315" y="128" fill="url(#titleGrad)" font-size="66" font-family="Arial, Helvetica, sans-serif" font-weight="800" letter-spacing="3">
+      STAR WARS
+    </text>
+    <text x="315" y="197" fill="#F7FBFF" font-size="58" font-family="Arial, Helvetica, sans-serif" font-weight="800" letter-spacing="4">
+      DATA EXPLORER
+    </text>
+
+    <line x1="316" y1="222" x2="1038" y2="222" stroke="url(#accentGrad)" stroke-opacity="0.45" stroke-width="2"/>
+
+    <text x="316" y="267" fill="#AFC2DE" font-size="22" font-family="Arial, Helvetica, sans-serif" letter-spacing="2">
+      Films • Characters • Planets • Live API-powered galactic data
+    </text>
+  </g>
+</svg>
