@@ -1,0 +1,35 @@
+<svg width="256" height="256" viewBox="0 0 256 256" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="20" y1="18" x2="236" y2="238" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#05070D"/>
+      <stop offset="1" stop-color="#0A1020"/>
+    </linearGradient>
+    <linearGradient id="ring" x1="50" y1="30" x2="210" y2="210" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#9FFCFF"/>
+      <stop offset="0.55" stop-color="#47E9FF"/>
+      <stop offset="1" stop-color="#756CFF"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="86" y1="46" x2="170" y2="170" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFE27A"/>
+      <stop offset="1" stop-color="#FFB703"/>
+    </linearGradient>
+  </defs>
+
+  <rect x="10" y="10" width="236" height="236" rx="52" fill="url(#bg)"/>
+  <circle cx="128" cy="128" r="54" stroke="url(#ring)" stroke-width="6"/>
+  <ellipse cx="128" cy="128" rx="72" ry="25" stroke="#47E9FF" stroke-opacity="0.45" stroke-width="4"/>
+  <ellipse cx="128" cy="128" rx="25" ry="72" stroke="#756CFF" stroke-opacity="0.35" stroke-width="4"/>
+
+  <circle cx="128" cy="128" r="26" fill="#0E1730" stroke="#9FFCFF" stroke-width="4"/>
+  <path d="M116 118L105 128L116 138" stroke="#E8FCFF" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M140 118L151 128L140 138" stroke="#E8FCFF" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M133 111L123 145" stroke="#47E9FF" stroke-width="4.5" stroke-linecap="round"/>
+
+  <circle cx="128" cy="74" r="8" fill="url(#gold)" stroke="#FFF3BF" stroke-width="2"/>
+  <circle cx="180" cy="154" r="8" fill="url(#gold)" stroke="#FFF3BF" stroke-width="2"/>
+  <circle cx="76" cy="154" r="8" fill="url(#gold)" stroke="#FFF3BF" stroke-width="2"/>
+
+  <path d="M128 82V102" stroke="#FFD24D" stroke-width="3" stroke-dasharray="4 5"/>
+  <path d="M84 150L107 136" stroke="#FFD24D" stroke-width="3" stroke-dasharray="4 5"/>
+  <path d="M172 150L149 136" stroke="#FFD24D" stroke-width="3" stroke-dasharray="4 5"/>
+</svg>

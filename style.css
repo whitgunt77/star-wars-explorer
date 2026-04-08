@@ -73,31 +73,14 @@ input {
 .brand {
   display: flex;
   align-items: center;
+  text-decoration: none;
   gap: 1rem;
 }
 
-.brand-icon {
-  width: 52px;
-  height: 52px;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  background: linear-gradient(135deg, var(--accent), var(--accent-2));
-  color: #08111d;
-  font-size: 1.4rem;
-  font-weight: bold;
-  box-shadow: 0 0 25px rgba(94, 231, 255, 0.45);
-}
-
-.brand h1 {
-  margin: 0;
-  font-size: clamp(1.5rem, 3vw, 2rem);
-}
-
-.brand p {
-  margin: 0.35rem 0 0;
-  color: var(--muted);
-  font-size: 0.95rem;
+.brand-logo {
+    display: block;
+    width: clamp(220px, 34vw, 320px);
+    height: auto;
 }
 
 .main-nav {
@@ -333,6 +316,10 @@ input {
 @media (max-width: 700px) {
   .header-inner {
     align-items: flex-start;
+  }
+
+  .brand-logo {
+    width: clamp(180px, 58vw, 250px);
   }
 
   .search-group {

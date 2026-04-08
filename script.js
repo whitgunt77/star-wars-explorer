@@ -1,30 +1,30 @@
-const BASE_URL = "https://www.swapi.tech/api";
+const BASE_URL = "https://swapi.info/api";
 
 const appState = {
-    currentSection: "films",
-    currentData: [],
-    originalData: []
+  currentSection: "films",
+  currentData: [],
+  originalData: []
 };
 
 const sectionConfig = {
-    films: {
-        title: "Films",
-        description: "Browse Star Wars films and view details about each movie.",
-        endpoint: "/films",
-        searchPlaceholder: "Search films by title..."
-    },
-    people: {
-        title: "Characters",
-        description: "Explore important Star Wars characters and their basic details.",
-        endpoint: "/people",
-        searchPlaceholder: "Search characters by name..."
-    },
-    planets: {
-        title: "Planets",
-        description: "Discover planets across the Star Wars galaxy.",
-        endpoint: "/planets",
-        searchPlaceholder: "Search planets by name..."
-    }
+  films: {
+    title: "Films",
+    description: "Browse Star Wars films and view details about each movie.",
+    endpoint: "/films",
+    searchPlaceholder: "Search films by title..."
+  },
+  people: {
+    title: "Characters",
+    description: "Explore important Star Wars characters and their basic details.",
+    endpoint: "/people",
+    searchPlaceholder: "Search characters by name..."
+  },
+  planets: {
+    title: "Planets",
+    description: "Discover planets across the Star Wars galaxy.",
+    endpoint: "/planets",
+    searchPlaceholder: "Search planets by name..."
+  }
 };
 
 const sectionTitle = document.getElementById("sectionTitle");
@@ -33,6 +33,7 @@ const cardGrid = document.getElementById("cardGrid");
 const statusArea = document.getElementById("statusArea");
 const searchInput = document.getElementById("searchInput");
 const searchBtn = document.getElementById("searchBtn");
+const resetBtn = document.getElementById("resetBtn");
 const searchError = document.getElementById("searchError");
 const navButtons = document.querySelectorAll(".nav-btn");
 const modalOverlay = document.getElementById("modalOverlay");
@@ -40,77 +41,79 @@ const modalBody = document.getElementById("modalBody");
 const closeModalBtn = document.getElementById("closeModalBtn");
 
 document.addEventListener("DOMContentLoaded", () => {
-    setupEventListeners();
-    loadSection("films");
+  setupEventListeners();
+  loadSection("films");
 });
 
 function setupEventListeners() {
-    navButtons.forEach((button) => {
-        button.addEventListener("click", () => {
-            const section = button.dataset.section;
-            loadSection(section);
-        });
+  navButtons.forEach((button) => {
+    button.addEventListener("click", () => {
+      loadSection(button.dataset.section);
     });
+  });
 
-    searchBtn.addEventListener("click", handleSearch);
+  searchBtn.addEventListener("click", handleSearch);
 
-    searchInput.addEventListener("keydown", (event) => {
-        if (event.key === "Enter") {
-            handleSearch();
-        }
-    });
-
-    resetBtn.addEventListener("click", resetSearch);
-
-    closeModalBtn.addEventListener("click", closeModal);
-
-    modalOverlay.addEventListener("click", (event) => {
-        if (event.target === modalOverlay) {
-            closeModal();
-        }
-    });
-}
-
-async function loadSection(section) {
-    try {
-        appState.currentSection = section;
-        updateActiveNav(section);
-        updateSectionIntro(section);
-        clearSearchMessages();
-        searchInput.value = "";
-        searchInput.placeholder = sectionConfig[section].searchPlaceholder;
-
-        renderLoading();
-        statusArea.textContent = `Loading ${sectionConfig[section].title.toLowerCase()}...`;
-
-        const listData = await fetchJSON(`${BASE_URL}${sectionConfig[section].endpoint}`);
-
-        const items = listData.result || listData.results || [];
-        const detailPromises = items.map((item) => fetchJSON(item.url));
-        const detailResults = await Promise.all(detailPromises);
-
-        const normalizedData = detailResults.map((detail) => detail.result);
-
-        appState.originalData = normalizedData;
-        appState.currentData = normalizedData;
-
-        renderCards(normalizedData, section);
-        statusArea.textContent = `Showing ${normalizedData.length} ${sectionConfig[section].title.toLowerCase()}.`;
-    } catch (error) {
-        console.error("Error loading section:", error);
-        statusArea.textContent = "Something went wrong while loading data.";
-        renderErrorState("Unable to load data right now. Please try again.");
+  searchInput.addEventListener("keydown", (event) => {
+    if (event.key === "Enter") {
+      handleSearch();
     }
+  });
+
+  resetBtn.addEventListener("click", resetSearch);
+  closeModalBtn.addEventListener("click", closeModal);
+
+  modalOverlay.addEventListener("click", (event) => {
+    if (event.target === modalOverlay) {
+      closeModal();
+    }
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && !modalOverlay.classList.contains("hidden")) {
+      closeModal();
+    }
+  });
 }
 
 async function fetchJSON(url) {
   const response = await fetch(url);
 
   if (!response.ok) {
-    throw new Error(`Request failed with status ${response.status}`);
+    throw new Error(`Request failed with status ${response.status} for ${url}`);
   }
 
   return response.json();
+}
+
+async function loadSection(section) {
+  try {
+    appState.currentSection = section;
+    updateActiveNav(section);
+    updateSectionIntro(section);
+    clearSearchMessages();
+
+    searchInput.value = "";
+    searchInput.placeholder = sectionConfig[section].searchPlaceholder;
+
+    renderLoading();
+    statusArea.textContent = `Loading ${sectionConfig[section].title.toLowerCase()}...`;
+
+    const data = await fetchJSON(`${BASE_URL}${sectionConfig[section].endpoint}`);
+
+    // swapi.info returns arrays for collection endpoints
+    const normalizedData = Array.isArray(data) ? data : [];
+
+    appState.originalData = normalizedData;
+    appState.currentData = normalizedData;
+
+    renderCards(normalizedData, section);
+    statusArea.textContent = `Showing ${normalizedData.length} ${sectionConfig[section].title.toLowerCase()}.`;
+  } catch (error) {
+    console.error("Error loading section:", error);
+    statusArea.textContent = "Something went wrong while loading data.";
+    renderErrorState("Unable to load data right now. Please try again.");
+  }
 }
 
 function updateActiveNav(section) {
@@ -153,42 +156,42 @@ function renderCards(data, section) {
   cardGrid.innerHTML = "";
 
   data.forEach((item) => {
-    const properties = item.properties;
     const card = document.createElement("article");
     card.className = "card";
 
     if (section === "films") {
       card.innerHTML = `
-        <h3>${properties.title}</h3>
-        <p><strong>Episode:</strong> ${properties.episode_id}</p>
-        <p><strong>Director:</strong> ${properties.director}</p>
-        <p><strong>Release Date:</strong> ${properties.release_date}</p>
+        <h3>${item.title}</h3>
+        <p><strong>Episode:</strong> ${item.episode_id ?? "Unknown"}</p>
+        <p><strong>Director:</strong> ${item.director ?? "Unknown"}</p>
+        <p><strong>Release Date:</strong> ${item.release_date ?? "Unknown"}</p>
         <button type="button">View Details</button>
       `;
     }
 
     if (section === "people") {
       card.innerHTML = `
-        <h3>${properties.name}</h3>
-        <p><strong>Gender:</strong> ${properties.gender}</p>
-        <p><strong>Birth Year:</strong> ${properties.birth_year}</p>
-        <p><strong>Height:</strong> ${properties.height}</p>
+        <h3>${item.name}</h3>
+        <p><strong>Gender:</strong> ${item.gender ?? "Unknown"}</p>
+        <p><strong>Birth Year:</strong> ${item.birth_year ?? "Unknown"}</p>
+        <p><strong>Height:</strong> ${item.height ?? "Unknown"}</p>
         <button type="button">View Details</button>
       `;
     }
 
     if (section === "planets") {
       card.innerHTML = `
-        <h3>${properties.name}</h3>
-        <p><strong>Climate:</strong> ${properties.climate}</p>
-        <p><strong>Population:</strong> ${properties.population}</p>
-        <p><strong>Terrain:</strong> ${properties.terrain}</p>
+        <h3>${item.name}</h3>
+        <p><strong>Climate:</strong> ${item.climate ?? "Unknown"}</p>
+        <p><strong>Population:</strong> ${item.population ?? "Unknown"}</p>
+        <p><strong>Terrain:</strong> ${item.terrain ?? "Unknown"}</p>
         <button type="button">View Details</button>
       `;
     }
 
-    const detailButton = card.querySelector("button");
-    detailButton.addEventListener("click", () => openDetailModal(item, section));
+    card.querySelector("button").addEventListener("click", () => {
+      openDetailModal(item, section);
+    });
 
     cardGrid.appendChild(card);
   });
@@ -210,13 +213,11 @@ function handleSearch() {
   }
 
   const filteredData = appState.originalData.filter((item) => {
-    const properties = item.properties;
-
     if (appState.currentSection === "films") {
-      return properties.title.toLowerCase().includes(query);
+      return item.title?.toLowerCase().includes(query);
     }
 
-    return properties.name.toLowerCase().includes(query);
+    return item.name?.toLowerCase().includes(query);
   });
 
   if (!filteredData.length) {
@@ -244,23 +245,21 @@ function clearSearchMessages() {
 }
 
 async function openDetailModal(item, section) {
-  const properties = item.properties;
-
   modalBody.innerHTML = `<p>Loading details...</p>`;
   modalOverlay.classList.remove("hidden");
 
   try {
     if (section === "films") {
       modalBody.innerHTML = `
-        <h2 id="modalTitle" class="modal-section-title">${properties.title}</h2>
+        <h2 id="modalTitle" class="modal-section-title">${item.title}</h2>
         <div class="detail-grid">
-          <div class="detail-row"><strong>Episode:</strong> ${properties.episode_id}</div>
-          <div class="detail-row"><strong>Director:</strong> ${properties.director}</div>
-          <div class="detail-row"><strong>Producer:</strong> ${properties.producer}</div>
-          <div class="detail-row"><strong>Release Date:</strong> ${properties.release_date}</div>
+          <div class="detail-row"><strong>Episode:</strong> ${item.episode_id ?? "Unknown"}</div>
+          <div class="detail-row"><strong>Director:</strong> ${item.director ?? "Unknown"}</div>
+          <div class="detail-row"><strong>Producer:</strong> ${item.producer ?? "Unknown"}</div>
+          <div class="detail-row"><strong>Release Date:</strong> ${item.release_date ?? "Unknown"}</div>
           <div class="detail-row">
             <strong>Opening Crawl:</strong>
-            <p>${properties.opening_crawl}</p>
+            <p>${item.opening_crawl ?? "No opening crawl available."}</p>
           </div>
         </div>
       `;
@@ -269,24 +268,24 @@ async function openDetailModal(item, section) {
     if (section === "people") {
       let homeworldName = "Unknown";
 
-      if (properties.homeworld) {
+      if (item.homeworld) {
         try {
-          const homeworldData = await fetchJSON(properties.homeworld);
-          homeworldName = homeworldData.result?.properties?.name || "Unknown";
+          const homeworldData = await fetchJSON(item.homeworld);
+          homeworldName = homeworldData.name ?? "Unknown";
         } catch (error) {
           console.warn("Could not load homeworld:", error);
         }
       }
 
       modalBody.innerHTML = `
-        <h2 id="modalTitle" class="modal-section-title">${properties.name}</h2>
+        <h2 id="modalTitle" class="modal-section-title">${item.name}</h2>
         <div class="detail-grid">
-          <div class="detail-row"><strong>Gender:</strong> ${properties.gender}</div>
-          <div class="detail-row"><strong>Birth Year:</strong> ${properties.birth_year}</div>
-          <div class="detail-row"><strong>Height:</strong> ${properties.height}</div>
-          <div class="detail-row"><strong>Mass:</strong> ${properties.mass}</div>
-          <div class="detail-row"><strong>Hair Color:</strong> ${properties.hair_color}</div>
-          <div class="detail-row"><strong>Eye Color:</strong> ${properties.eye_color}</div>
+          <div class="detail-row"><strong>Gender:</strong> ${item.gender ?? "Unknown"}</div>
+          <div class="detail-row"><strong>Birth Year:</strong> ${item.birth_year ?? "Unknown"}</div>
+          <div class="detail-row"><strong>Height:</strong> ${item.height ?? "Unknown"}</div>
+          <div class="detail-row"><strong>Mass:</strong> ${item.mass ?? "Unknown"}</div>
+          <div class="detail-row"><strong>Hair Color:</strong> ${item.hair_color ?? "Unknown"}</div>
+          <div class="detail-row"><strong>Eye Color:</strong> ${item.eye_color ?? "Unknown"}</div>
           <div class="detail-row"><strong>Homeworld:</strong> ${homeworldName}</div>
         </div>
       `;
@@ -294,24 +293,22 @@ async function openDetailModal(item, section) {
 
     if (section === "planets") {
       modalBody.innerHTML = `
-        <h2 id="modalTitle" class="modal-section-title">${properties.name}</h2>
+        <h2 id="modalTitle" class="modal-section-title">${item.name}</h2>
         <div class="detail-grid">
-          <div class="detail-row"><strong>Climate:</strong> ${properties.climate}</div>
-          <div class="detail-row"><strong>Terrain:</strong> ${properties.terrain}</div>
-          <div class="detail-row"><strong>Population:</strong> ${properties.population}</div>
-          <div class="detail-row"><strong>Diameter:</strong> ${properties.diameter}</div>
-          <div class="detail-row"><strong>Gravity:</strong> ${properties.gravity}</div>
-          <div class="detail-row"><strong>Orbital Period:</strong> ${properties.orbital_period}</div>
-          <div class="detail-row"><strong>Rotation Period:</strong> ${properties.rotation_period}</div>
-          <div class="detail-row"><strong>Surface Water:</strong> ${properties.surface_water}</div>
+          <div class="detail-row"><strong>Climate:</strong> ${item.climate ?? "Unknown"}</div>
+          <div class="detail-row"><strong>Terrain:</strong> ${item.terrain ?? "Unknown"}</div>
+          <div class="detail-row"><strong>Population:</strong> ${item.population ?? "Unknown"}</div>
+          <div class="detail-row"><strong>Diameter:</strong> ${item.diameter ?? "Unknown"}</div>
+          <div class="detail-row"><strong>Gravity:</strong> ${item.gravity ?? "Unknown"}</div>
+          <div class="detail-row"><strong>Orbital Period:</strong> ${item.orbital_period ?? "Unknown"}</div>
+          <div class="detail-row"><strong>Rotation Period:</strong> ${item.rotation_period ?? "Unknown"}</div>
+          <div class="detail-row"><strong>Surface Water:</strong> ${item.surface_water ?? "Unknown"}</div>
         </div>
       `;
     }
   } catch (error) {
     console.error("Error opening details:", error);
-    modalBody.innerHTML = `
-      <p>Sorry, extra details could not be loaded right now.</p>
-    `;
+    modalBody.innerHTML = `<p>Sorry, extra details could not be loaded right now.</p>`;
   }
 }
 
