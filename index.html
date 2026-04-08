@@ -23,8 +23,49 @@
                 <button class="nav-btn" data-section="people">Characters</button>
                 <button class="nav-btn" data-section="planets">Planets</button>
             </nav>
+            
+            <div class="theme-switcher">
+                <label for="themeSelect" class="theme-label">Theme</label>
+                <select id="themeSelect" class="theme-select" aria-label="Choose site theme">
+                    <option value="hybrid">Hybrid Neon</option>
+                    <option value="rebel">Rebel vs Empire</option>
+                </select>
+            </div>
         </div>
     </header>
+
+    <section class="hero">
+        <div class="container hero-content">
+            <div class="hero-text">
+                <p class="hero-eyebrow">Live Star Wars API</p>
+                <h2>Explore the galaxy through films, characters, and planets.</h2>
+                <p class="hero-description">
+                    Star Wars Data Explorer is a responsive front-end project that fetches
+                    live data from a public API and lets users browse different parts of the
+                    Star Wars universe in a clean, cinematic interface.
+                </p>
+                <div class="hero-actions">
+                    <a href="#sectionTitle" class="hero-btn">Start Exploring</a>
+                </div>
+            </div>
+
+            <div class="hero-panel">
+                <div class="hero-glow"></div>
+                <div class="hero-stat-card">
+                    <span class="hero-stat-label">Endpoints</span>
+                    <strong>3</strong>
+                </div>
+                <div class="hero-stat-card">
+                    <span class="hero-stat-label">Powered By</span>
+                    <strong>Swapi</strong>
+                </div>
+                <div class="hero-stat-card">
+                    <span class="hero-stat-label">Built With</span>
+                    <strong>HTML / CSS / JS</strong>
+                </div>
+            </div>
+        </div>
+    </section>
 
     <main class="container">
         <section class="controls">
@@ -50,6 +91,8 @@
             </p>
         </section>
 
+        <section id="statsRow" class="stats-row"></section>
+
         <section id="statusArea" class="status-area" aria-live="polite"></section>
 
         <section id="cardGrid" class="card-grid"></section>
@@ -61,6 +104,13 @@
             <div id="modalBody"></div>
         </div>
     </div>
+
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <p>&copy; 2026. Star Wars Data Explorer</p>
+            <p>Built with HTML, CSS, JavaScript, and the Star Wars API.</p>
+        </div>
+    </footer>
 
     <script src="script.js"></script>
 </body>

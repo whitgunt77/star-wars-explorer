@@ -39,11 +39,37 @@ const navButtons = document.querySelectorAll(".nav-btn");
 const modalOverlay = document.getElementById("modalOverlay");
 const modalBody = document.getElementById("modalBody");
 const closeModalBtn = document.getElementById("closeModalBtn");
+const themeSelect = document.getElementById("themeSelect");
 
 document.addEventListener("DOMContentLoaded", () => {
+  setupTheme();
   setupEventListeners();
   loadSection("films");
 });
+
+function setupTheme() {
+    const savedTheme = localStorage.getItem("swde-theme") || "hybrid";
+
+    applyTheme(savedTheme);
+
+    if (themeSelect) {
+        themeSelect.value = savedTheme;
+
+        themeSelect.addEventListener("change", (event) => {
+            const selectedTheme = event.target.value;
+            applyTheme(selectedTheme);
+            localStorage.setItem("swde-theme", selectedTheme);
+        });
+    }
+}
+
+function applyTheme(themeName) {
+    document.body.classList.remove("rebel-theme");
+
+    if (themeName === "rebel") {
+        document.body.classList.add("rebel-theme");
+    }
+}
 
 function setupEventListeners() {
   navButtons.forEach((button) => {
@@ -108,12 +134,48 @@ async function loadSection(section) {
     appState.currentData = normalizedData;
 
     renderCards(normalizedData, section);
+    renderStats(normalizedData, section);
     statusArea.textContent = `Showing ${normalizedData.length} ${sectionConfig[section].title.toLowerCase()}.`;
   } catch (error) {
     console.error("Error loading section:", error);
     statusArea.textContent = "Something went wrong while loading data.";
     renderErrorState("Unable to load data right now. Please try again.");
   }
+}
+
+function renderStats(data, section) {
+    const statsRow = document.getElementById("statsRow");
+
+    let labelOne = "Items";
+    let labelTwo = "Category";
+    let valueTwo = sectionConfig[section].title;
+
+    if (section === "films") {
+        labelOne = "Films";
+    }
+
+    if (section === "people") {
+        labelOne = "Characters";
+    }
+
+    if (section === "planets") {
+        labelOne = "Planets";
+    }
+
+    statsRow.innerHTML = `
+      <article class="stat-box">
+        <span>${labelOne}</span>
+        <strong>${data.length}</strong>
+      </article>
+      <article class="stat-box">
+        <span>Category</span>
+        <strong>${valueTwo}</strong>
+      </article>
+      <article class="stat-box">
+        <span>Status</span>
+        <strong>Live Data</strong>
+      </article>
+    `;
 }
 
 function updateActiveNav(section) {
@@ -125,6 +187,10 @@ function updateActiveNav(section) {
 function updateSectionIntro(section) {
   sectionTitle.textContent = sectionConfig[section].title;
   sectionDescription.textContent = sectionConfig[section].description;
+
+  const introPanel = document.querySelector(".intro-panel");
+  introPanel.classList.remove("films-theme", "people-theme", "planets-theme");
+  introPanel.classList.add(`${section}-theme`);
 }
 
 function renderLoading() {
@@ -161,6 +227,7 @@ function renderCards(data, section) {
 
     if (section === "films") {
       card.innerHTML = `
+        <div class="card-badge">🎬 Films</div>
         <h3>${item.title}</h3>
         <p><strong>Episode:</strong> ${item.episode_id ?? "Unknown"}</p>
         <p><strong>Director:</strong> ${item.director ?? "Unknown"}</p>
@@ -171,6 +238,7 @@ function renderCards(data, section) {
 
     if (section === "people") {
       card.innerHTML = `
+        <div class="card-badge">🧍🏼‍♀️ Characters</div>
         <h3>${item.name}</h3>
         <p><strong>Gender:</strong> ${item.gender ?? "Unknown"}</p>
         <p><strong>Birth Year:</strong> ${item.birth_year ?? "Unknown"}</p>
@@ -181,6 +249,7 @@ function renderCards(data, section) {
 
     if (section === "planets") {
       card.innerHTML = `
+        <div class="card-badge">🪐 Planets</div>
         <h3>${item.name}</h3>
         <p><strong>Climate:</strong> ${item.climate ?? "Unknown"}</p>
         <p><strong>Population:</strong> ${item.population ?? "Unknown"}</p>
@@ -252,6 +321,7 @@ async function openDetailModal(item, section) {
     if (section === "films") {
       modalBody.innerHTML = `
         <h2 id="modalTitle" class="modal-section-title">${item.title}</h2>
+        <p class="modal-subtitle">Detailed galactic record</p>
         <div class="detail-grid">
           <div class="detail-row"><strong>Episode:</strong> ${item.episode_id ?? "Unknown"}</div>
           <div class="detail-row"><strong>Director:</strong> ${item.director ?? "Unknown"}</div>
@@ -279,6 +349,7 @@ async function openDetailModal(item, section) {
 
       modalBody.innerHTML = `
         <h2 id="modalTitle" class="modal-section-title">${item.name}</h2>
+        <p class="modal-subtitle">Detailed galactic record</p>
         <div class="detail-grid">
           <div class="detail-row"><strong>Gender:</strong> ${item.gender ?? "Unknown"}</div>
           <div class="detail-row"><strong>Birth Year:</strong> ${item.birth_year ?? "Unknown"}</div>
@@ -294,6 +365,7 @@ async function openDetailModal(item, section) {
     if (section === "planets") {
       modalBody.innerHTML = `
         <h2 id="modalTitle" class="modal-section-title">${item.name}</h2>
+        <p class="modal-subtitle">Detailed galactic record</p>
         <div class="detail-grid">
           <div class="detail-row"><strong>Climate:</strong> ${item.climate ?? "Unknown"}</div>
           <div class="detail-row"><strong>Terrain:</strong> ${item.terrain ?? "Unknown"}</div>
